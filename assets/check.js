@@ -1,4 +1,20 @@
 (()=> {
+  const main=document.querySelector('main');
+  const src=document.currentScript?.src;
+  if(!main||!src) return;
+  const notice=document.createElement('aside');
+  notice.className='callout';
+  notice.setAttribute('aria-label','이전 일정 안내');
+  const line=document.createElement('p');
+  line.append('이 페이지는 사막을 포함했던 이전 초안이에요. ');
+  const link=document.createElement('a');
+  link.href=new URL('../',src).href;
+  link.textContent='빅토리아 폭포가 포함된 최신 일정 보기';
+  line.append(link);
+  notice.append(line);
+  main.prepend(notice);
+})();
+(()=> {
   const prefix='africa-guide-2027-15d:';
   let safe={ get(k){try{return localStorage.getItem(prefix+k)}catch{return null}},set(k,v){try{localStorage.setItem(prefix+k,v)}catch{}} };
   const counts=()=>document.querySelectorAll('.checks').forEach(g=>{
