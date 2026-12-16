@@ -14,12 +14,17 @@ p{margin:.3rem 0}.route{color:var(--sub)}.note{color:var(--sub);font-size:.875re
 table{border-collapse:collapse;width:100%;table-layout:fixed}
 thead th{background:var(--head);font-weight:700}
 th,td{border:1px solid var(--line);padding:.55rem .67rem;text-align:left;vertical-align:top}
-thead th:first-child{width:15%}thead th:last-child{width:17%}
-tbody th{white-space:nowrap;font-weight:700;background:#f9fbfb}
+.date-col{width:15%}.time-col{width:9%}.plan-col{width:40%}.memo-col{width:36%}
+tbody .date,.time{background:#f9fbfb;font-weight:700}
+tbody .date{white-space:nowrap}
 tbody td{font-size:.925rem}
-tr.visit th{background:var(--visit)}tr.rest th,tr.rest td{background:var(--rest)}
+tbody + tbody tr:first-child > *{border-top:2px solid #b8c6cc}
+tbody.visit .date{background:var(--visit)}
+tbody.rest th,tbody.rest td{background:var(--rest)}
+.memo{color:#3d4a54}
 a{color:var(--link);text-underline-offset:.16em}a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-tbody th a{display:inline-block}.mobile-stay{display:none}
+tbody th a{display:inline-block}
+.overnight{display:block;color:var(--sub);font-size:.77rem;line-height:1.25;font-weight:400;white-space:normal;margin-top:.2em}
 footer{color:var(--sub);font-size:.875rem;margin-top:1rem}
 footer nav{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.55rem}
 @media(max-width:570px){
@@ -28,35 +33,80 @@ footer nav{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.55rem}
  table{font-size:.865rem}
  th,td{padding:.47rem .34rem}
  tbody td{font-size:inherit}
- thead th:first-child{width:22%}
- .stay{display:none}
- .weekday{font-weight:500;font-size:.82em}
- .mobile-stay{display:block;color:var(--sub);font-size:.72rem;line-height:1.25;font-weight:400;white-space:normal;margin-top:.15rem}
+ .date-col{width:17%}.time-col{width:12%}.plan-col{width:36%}.memo-col{width:35%}
+ .weekday{font-weight:500;font-size:.79em}
+ .overnight{font-size:.68rem}
+ .time{white-space:nowrap;padding-inline:.24rem}
 }
 </style>
 </head><body><main>
 <h1>아프리카 신혼여행 15일</h1>
 <p><strong>2027. 5. 25 ~ 6. 8</strong> <span class="route">· 남아공 → 나미비아 → 탄자니아</span></p>
 <p class="note">현지 날짜 기준 · 오전/오후는 대략적인 순서 · 항공·숙소 미확정</p>
-<table aria-label="신혼여행 날짜별 일정">
-<thead><tr><th scope="col">날짜</th><th scope="col">오전</th><th scope="col">오후</th><th scope="col" class="stay">그날 밤</th></tr></thead>
-<tbody>
-<tr class="move"><th scope="row"><a href="days/01.html"><time datetime="2027-05-25">5/25</time><span class="weekday"> (화)</span></a><small class="mobile-stay">기내·환승</small></th><td>인천 출국 준비</td><td>인천 출발 · 국제선 이동</td><td class="stay">기내·환승</td></tr>
-<tr class="move"><th scope="row"><a href="days/02.html"><time datetime="2027-05-26">5/26</time><span class="weekday"> (수)</span></a><small class="mobile-stay">케이프타운</small></th><td>케이프타운 도착</td><td>숙소 체크인 · 휴식</td><td class="stay">케이프타운</td></tr>
-<tr class="visit"><th scope="row"><a href="days/03.html"><time datetime="2027-05-27">5/27</time><span class="weekday"> (목)</span></a><small class="mobile-stay">케이프타운</small></th><td>볼더스 비치에서 펭귄 보기</td><td>점심 후 케이프타운 복귀</td><td class="stay">케이프타운</td></tr>
-<tr class="move"><th scope="row"><a href="days/04.html"><time datetime="2027-05-28">5/28</time><span class="weekday"> (금)</span></a><small class="mobile-stay">빈트후크</small></th><td>케이프타운 공항으로 이동</td><td>빈트후크 도착 · 숙소 이동</td><td class="stay">빈트후크</td></tr>
-<tr class="move"><th scope="row"><a href="days/05.html"><time datetime="2027-05-29">5/29</time><span class="weekday"> (토)</span></a><small class="mobile-stay">세스리엠</small></th><td>빈트후크에서 사막 투어 차량 출발</td><td>세스리엠(사막 입구) 롯지 도착</td><td class="stay">세스리엠</td></tr>
-<tr class="visit"><th scope="row"><a href="days/06.html"><time datetime="2027-05-30">5/30</time><span class="weekday"> (일)</span></a><small class="mobile-stay">세스리엠</small></th><td>나미브 사막: 듄 45 · 데드블레이 걷기</td><td>롯지 복귀 · 휴식</td><td class="stay">세스리엠</td></tr>
-<tr class="move"><th scope="row"><a href="days/07.html"><time datetime="2027-05-31">5/31</time><span class="weekday"> (월)</span></a><small class="mobile-stay">빈트후크</small></th><td>세스리엠에서 빈트후크로 출발</td><td>빈트후크 도착 · 휴식</td><td class="stay">빈트후크</td></tr>
-<tr class="move"><th scope="row"><a href="days/08.html"><time datetime="2027-06-01">6/1</time><span class="weekday"> (화)</span></a><small class="mobile-stay">기내·환승</small></th><td>체크아웃 · 빈트후크 공항 이동</td><td>탄자니아행 국제선 · 환승</td><td class="stay">기내·환승</td></tr>
-<tr class="move"><th scope="row"><a href="days/09.html"><time datetime="2027-06-02">6/2</time><span class="weekday"> (수)</span></a><small class="mobile-stay">아루샤</small></th><td>킬리만자로 공항 도착 · 입국</td><td>아루샤 호텔 이동 · 휴식</td><td class="stay">아루샤</td></tr>
-<tr class="visit"><th scope="row"><a href="days/10.html"><time datetime="2027-06-03">6/3</time><span class="weekday"> (목)</span></a><small class="mobile-stay">세렝게티</small></th><td>아루샤에서 세렝게티로 경비행기</td><td>롯지 체크인 · 시간 되면 사파리</td><td class="stay">세렝게티</td></tr>
-<tr class="visit"><th scope="row"><a href="days/11.html"><time datetime="2027-06-04">6/4</time><span class="weekday"> (금)</span></a><small class="mobile-stay">세렝게티</small></th><td>세렝게티 사파리</td><td>세렝게티 사파리 · 롯지 복귀</td><td class="stay">세렝게티</td></tr>
-<tr class="move"><th scope="row"><a href="days/12.html"><time datetime="2027-06-05">6/5</time><span class="weekday"> (토)</span></a><small class="mobile-stay">잔지바르</small></th><td>세렝게티에서 잔지바르로 경비행기 이동</td><td>잔지바르 북부 리조트 체크인</td><td class="stay">잔지바르</td></tr>
-<tr class="rest"><th scope="row"><a href="days/13.html"><time datetime="2027-06-06">6/6</time><span class="weekday"> (일)</span></a><small class="mobile-stay">잔지바르</small></th><td>리조트에서 느긋하게 쉬기</td><td>해변 산책 · 자유시간</td><td class="stay">잔지바르</td></tr>
-<tr class="move"><th scope="row"><a href="days/14.html"><time datetime="2027-06-07">6/7</time><span class="weekday"> (월)</span></a><small class="mobile-stay">기내·환승</small></th><td>리조트 체크아웃 · 잔지바르 공항 이동</td><td>한국행 국제선 · 환승</td><td class="stay">기내·환승</td></tr>
-<tr class="move"><th scope="row"><a href="days/15.html"><time datetime="2027-06-08">6/8</time><span class="weekday"> (화)</span></a><small class="mobile-stay">집</small></th><td>인천 도착 목표</td><td>귀가 · 휴식</td><td class="stay">집</td></tr>
-</tbody></table>
+<table aria-label="신혼여행 날짜별 일정과 준비물">
+<colgroup><col class="date-col"><col class="time-col"><col class="plan-col"><col class="memo-col"></colgroup>
+<thead><tr><th scope="col">날짜</th><th scope="col">시간</th><th scope="col">일정</th><th scope="col">비고</th></tr></thead>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/01.html"><time datetime="2027-05-25">5/25</time><span class="weekday"> (화)</span></a><small class="overnight">기내·환승</small></th><th scope="row" class="time">오전</th><td>인천 출국 준비</td><td class="memo">여권·항공권·숙소 주소 저장</td></tr>
+<tr><th scope="row" class="time">오후</th><td>인천 출발 · 국제선 이동</td><td class="memo">환승 탑승구·짐 최종 목적지 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/02.html"><time datetime="2027-05-26">5/26</time><span class="weekday"> (수)</span></a><small class="overnight">케이프타운</small></th><th scope="row" class="time">오전</th><td>케이프타운 도착</td><td class="memo">공항 기사 이름·만남 장소 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>숙소 체크인 · 휴식</td><td class="memo">밀봉 생수 사고, 내일 왕복 차량 확인</td></tr>
+</tbody>
+<tbody class="visit">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/03.html"><time datetime="2027-05-27">5/27</time><span class="weekday"> (목)</span></a><small class="overnight">케이프타운</small></th><th scope="row" class="time">오전</th><td>볼더스 비치에서 펭귄 보기</td><td class="memo">왕복 차량 시간·입장권 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>점심 후 케이프타운 복귀</td><td class="memo">복귀 픽업 장소 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/04.html"><time datetime="2027-05-28">5/28</time><span class="weekday"> (금)</span></a><small class="overnight">빈트후크</small></th><th scope="row" class="time">오전</th><td>케이프타운 공항으로 이동</td><td class="memo">공항 차량·수하물 규정 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>빈트후크 도착 · 숙소 이동</td><td class="memo">내일 사막 투어 픽업 장소 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/05.html"><time datetime="2027-05-29">5/29</time><span class="weekday"> (토)</span></a><small class="overnight">세스리엠</small></th><th scope="row" class="time">오전</th><td>빈트후크에서 사막 투어 차량 출발</td><td class="memo">포장 조식·생수, 기사 연락처</td></tr>
+<tr><th scope="row" class="time">오후</th><td>세스리엠(사막 입구) 롯지 도착</td><td class="memo">내일 입장 시간·출발 시각 확인</td></tr>
+</tbody>
+<tbody class="visit">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/06.html"><time datetime="2027-05-30">5/30</time><span class="weekday"> (일)</span></a><small class="overnight">세스리엠</small></th><th scope="row" class="time">오전</th><td>나미브 사막: 듄 45 · 데드블레이 걷기</td><td class="memo">물·모자·선크림·걷기 편한 신발</td></tr>
+<tr><th scope="row" class="time">오후</th><td>롯지 복귀 · 휴식</td><td class="memo">내일 빈트후크 복귀 차량 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/07.html"><time datetime="2027-05-31">5/31</time><span class="weekday"> (월)</span></a><small class="overnight">빈트후크</small></th><th scope="row" class="time">오전</th><td>세스리엠에서 빈트후크로 출발</td><td class="memo">복귀 차량·짐 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>빈트후크 도착 · 휴식</td><td class="memo">탄자니아 입국 서류·환승편 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/08.html"><time datetime="2027-06-01">6/1</time><span class="weekday"> (화)</span></a><small class="overnight">기내·환승</small></th><th scope="row" class="time">오전</th><td>체크아웃 · 빈트후크 공항 이동</td><td class="memo">연결 발권·수하물 연결 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>탄자니아행 국제선 · 환승</td><td class="memo">환승 시간·황열 요건 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/09.html"><time datetime="2027-06-02">6/2</time><span class="weekday"> (수)</span></a><small class="overnight">아루샤</small></th><th scope="row" class="time">오전</th><td>킬리만자로 공항 도착 · 입국</td><td class="memo">여권·입국 서류·보험 증서 준비</td></tr>
+<tr><th scope="row" class="time">오후</th><td>아루샤 호텔 이동 · 휴식</td><td class="memo">내일 경비행기·사파리 픽업 확인</td></tr>
+</tbody>
+<tbody class="visit">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/10.html"><time datetime="2027-06-03">6/3</time><span class="weekday"> (목)</span></a><small class="overnight">세렝게티</small></th><th scope="row" class="time">오전</th><td>아루샤에서 세렝게티로 경비행기</td><td class="memo">소프트백·경비행기 짐 한도 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>롯지 체크인 · 시간 되면 사파리</td><td class="memo">가이드 만남 장소와 사파리 일정 확인</td></tr>
+</tbody>
+<tbody class="visit">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/11.html"><time datetime="2027-06-04">6/4</time><span class="weekday"> (금)</span></a><small class="overnight">세렝게티</small></th><th scope="row" class="time">오전</th><td>세렝게티 사파리</td><td class="memo">물·모자·카메라·여분 배터리</td></tr>
+<tr><th scope="row" class="time">오후</th><td>세렝게티 사파리 · 롯지 복귀</td><td class="memo">도시락 보관 확인 · 내일 비행 재확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/12.html"><time datetime="2027-06-05">6/5</time><span class="weekday"> (토)</span></a><small class="overnight">잔지바르</small></th><th scope="row" class="time">오전</th><td>세렝게티에서 잔지바르로 경비행기 이동</td><td class="memo">경비행기 출발지·짐 규정 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>잔지바르 북부 리조트 체크인</td><td class="memo">공항 픽업 확인 · 도착일 투어는 안 잡기</td></tr>
+</tbody>
+<tbody class="rest">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/13.html"><time datetime="2027-06-06">6/6</time><span class="weekday"> (일)</span></a><small class="overnight">잔지바르</small></th><th scope="row" class="time">오전</th><td>리조트에서 느긋하게 쉬기</td><td class="memo">투어 없이 휴식 우선</td></tr>
+<tr><th scope="row" class="time">오후</th><td>해변 산책 · 자유시간</td><td class="memo">내일 공항차·귀국편 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/14.html"><time datetime="2027-06-07">6/7</time><span class="weekday"> (월)</span></a><small class="overnight">기내·환승</small></th><th scope="row" class="time">오전</th><td>리조트 체크아웃 · 잔지바르 공항 이동</td><td class="memo">여권·짐·공항차 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>한국행 국제선 · 환승</td><td class="memo">환승 탑승구·짐 최종 목적지 확인</td></tr>
+</tbody>
+<tbody class="move">
+<tr><th scope="rowgroup" rowspan="2" class="date"><a href="days/15.html"><time datetime="2027-06-08">6/8</time><span class="weekday"> (화)</span></a><small class="overnight">집</small></th><th scope="row" class="time">오전</th><td>인천 도착 목표</td><td class="memo">수하물 수령 · 귀가 교통 확인</td></tr>
+<tr><th scope="row" class="time">오후</th><td>귀가 · 휴식</td><td class="memo">다른 일정 넣지 말고 쉬기</td></tr>
+</tbody>
+</table>
 <footer><p>날짜를 누르면 그날의 이동·숙소·준비사항을 볼 수 있어요. 빅토리아 폭포는 이 15일 안에 포함하지 않았어요.</p>
 <nav aria-label="상세 준비"><a href="transport.html">이동 준비</a><a href="before.html">예약·서류</a><a href="help.html">식사·비상</a></nav>
 </footer>
